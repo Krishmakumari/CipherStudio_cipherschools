@@ -1,12 +1,29 @@
 import React from "react";
+import { createFile } from '../api';
 
-export default function FileExplorer({ project, activeFile, setActiveFile, onDeleteFile }) {
+export default function FileExplorer({ project, activeFile, setActiveFile, onDeleteFile, onSaveProject, colors }) {
   const files = Object.keys(project.files);
 
-  function createFile() {
+  async function handleCreateFile() {
     const name = prompt("New file path (e.g., /src/NewFile.js)");
     if (!name) return;
-    setActiveFile(name);
+    
+    try {
+      if (project._id) {
+        const fileData = {
+          projectId: project._id,
+          name: name,
+          type: 'file',
+          content: '// new file'
+        };
+        await createFile(fileData);
+      }
+      
+      setActiveFile(name);
+      alert('File created successfully!');
+    } catch (error) {
+      alert('Failed to create file: ' + error.message);
+    }
   }
 
   function getFileIcon(path) {
@@ -22,37 +39,69 @@ export default function FileExplorer({ project, activeFile, setActiveFile, onDel
       height: "100vh", 
       display: "flex", 
       flexDirection: "column",
-      backgroundColor: "#f6f8fa"
+      backgroundColor: colors.surface
     }}>
-      {/* Header */}
+      {/* CipherStudios Logo */}
+      <div style={{
+        padding: "20px 16px",
+        borderBottom: `1px solid ${colors.border}`,
+        backgroundColor: colors.background,
+        flexShrink: 0
+      }}>
+        <h2 style={{
+          margin: 0,
+          fontSize: "18px",
+          fontWeight: "bold",
+          color: colors.primary,
+          letterSpacing: "0.5px"
+        }}>CipherStudios</h2>
+      </div>
+      
+      {/* Project Header */}
       <div style={{ 
         padding: "12px 16px", 
-        borderBottom: "1px solid #e1e4e8",
-        backgroundColor: "#fff",
+        borderBottom: `1px solid ${colors.border}`,
+        backgroundColor: colors.surface,
         flexShrink: 0
       }}>
         <div style={{ 
           fontSize: "13px", 
           fontWeight: "600", 
-          color: "#24292e",
+          color: colors.text,
           marginBottom: "8px"
         }}>
           {project.name}
         </div>
-        <button 
-          onClick={createFile}
-          style={{
-            padding: "4px 8px",
-            fontSize: "12px",
-            border: "1px solid #d1d5da",
-            borderRadius: "3px",
-            backgroundColor: "#fafbfc",
-            cursor: "pointer",
-            color: "#586069"
-          }}
-        >
-          + New File
-        </button>
+        <div style={{ display: 'flex', gap: '4px', flexWrap: 'wrap' }}>
+          <button 
+            onClick={handleCreateFile}
+            style={{
+              padding: "4px 8px",
+              fontSize: "12px",
+              border: `1px solid ${colors.border}`,
+              borderRadius: "3px",
+              backgroundColor: colors.background,
+              cursor: "pointer",
+              color: colors.textSecondary
+            }}
+          >
+            + New File
+          </button>
+          <button 
+            onClick={onSaveProject}
+            style={{
+              padding: "4px 8px",
+              fontSize: "12px",
+              border: `1px solid ${colors.border}`,
+              borderRadius: "3px",
+              backgroundColor: colors.primary,
+              cursor: "pointer",
+              color: "#fff"
+            }}
+          >
+            Save
+          </button>
+        </div>
       </div>
 
       {/* File List */}
@@ -70,15 +119,15 @@ export default function FileExplorer({ project, activeFile, setActiveFile, onDel
               padding: "8px 16px",
               cursor: "pointer",
               fontSize: "13px",
-              backgroundColor: activeFile === file ? "#0366d6" : "transparent",
-              color: activeFile === file ? "#fff" : "#24292e",
-              borderLeft: activeFile === file ? "3px solid #0366d6" : "3px solid transparent",
+              backgroundColor: activeFile === file ? colors.primary : "transparent",
+              color: activeFile === file ? "#fff" : colors.text,
+              borderLeft: activeFile === file ? `3px solid ${colors.primary}` : "3px solid transparent",
               transition: "background-color 0.1s ease"
             }}
             onClick={() => setActiveFile(file)}
             onMouseEnter={(e) => {
               if (activeFile !== file) {
-                e.currentTarget.style.backgroundColor = "#f1f8ff";
+                e.currentTarget.style.backgroundColor = colors.surface;
               }
             }}
             onMouseLeave={(e) => {
@@ -111,8 +160,8 @@ export default function FileExplorer({ project, activeFile, setActiveFile, onDel
                 fontSize: "11px",
                 border: "none",
                 borderRadius: "2px",
-                backgroundColor: activeFile === file ? "rgba(255,255,255,0.2)" : "#e1e4e8",
-                color: activeFile === file ? "#fff" : "#586069",
+                backgroundColor: activeFile === file ? "rgba(255,255,255,0.2)" : colors.border,
+                color: activeFile === file ? "#fff" : colors.textSecondary,
                 cursor: "pointer",
                 opacity: 0.7
               }}

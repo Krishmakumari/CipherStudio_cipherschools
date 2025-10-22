@@ -17,9 +17,10 @@
   align-items: center !important;
   order: -1 !important;
   flex-shrink: 0 !important;
-  border-bottom: 1px solid #e1e4e8 !important;
+  border-bottom: 1px solid var(--sp-colors-surface2) !important;
   padding: 8px !important;
   gap: 8px !important;
+  background-color: var(--sp-colors-surface1) !important;
 }
 
 .sp-wrapper .sp-navigator > * {
@@ -30,15 +31,59 @@
 .sp-wrapper .sp-preview-container {
   flex: 1 !important;
   height: calc(100% - 40px) !important;
+  background-color: var(--sp-colors-surface1) !important;
 }
 
 .sp-wrapper .sp-preview-iframe {
   height: 100% !important;
   width: 100% !important;
+  background-color: var(--sp-colors-surface1) !important;
+}
+
+.sp-wrapper {
+  background-color: var(--sp-colors-surface1) !important;
 }
 
 /* Hide any extra sections except navigator */
 .sp-wrapper .sp-console-wrapper,
 .sp-wrapper .sp-editor {
   display: none !important;
+}
+
+/* Force dark theme colors */
+[data-theme="dark"] .sp-wrapper {
+  --sp-colors-surface1: #161b22 !important;
+  --sp-colors-surface2: #30363d !important;
+  --sp-colors-fg-default: #f0f6fc !important;
+  --sp-colors-fg-muted: #8b949e !important;
+  background-color: #161b22 !important;
+  color: #f0f6fc !important;
+}
+
+[data-theme="dark"] .sp-wrapper .sp-preview-container,
+[data-theme="dark"] .sp-wrapper .sp-preview-iframe {
+  background-color: #161b22 !important;
+}
+
+[data-theme="dark"] .sp-wrapper * {
+  color: #f0f6fc !important;
+}
+
+/* Force light theme colors */
+[data-theme="light"] .sp-wrapper {
+  --sp-colors-surface1: #f6f8fa !important;
+  --sp-colors-surface2: #e1e4e8 !important;
+  --sp-colors-fg-default: #24292e !important;
+  --sp-colors-fg-muted: #586069 !important;
+  background-color: #f6f8fa !important;
+  color: #24292e !important;
+}
+
+[data-theme="light"] .sp-wrapper .sp-preview-container,
+[data-theme="light"] .sp-wrapper .sp-preview-iframe {
+  background-color: #f6f8fa !important;
+}
+
+[data-theme="light"] .sp-wrapper * {
+  color: #24292e !important;
 }

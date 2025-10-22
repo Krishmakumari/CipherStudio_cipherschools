@@ -1,6 +1,6 @@
 import React from "react";
 
-export default function Editor({ path, content, onChange }) {
+export default function Editor({ path, content, onChange, colors }) {
   if (!path) {
     return (
       <div style={{ 
@@ -9,9 +9,9 @@ export default function Editor({ path, content, onChange }) {
         display: "flex", 
         alignItems: "center", 
         justifyContent: "center",
-        color: "#586069",
+        color: colors.textSecondary,
         fontSize: "16px",
-        backgroundColor: "#fafbfc"
+        backgroundColor: colors.surface
       }}>
         Select a file to start editing
       </div>
@@ -31,8 +31,8 @@ export default function Editor({ path, content, onChange }) {
         fontSize: "14px",
         lineHeight: "1.6",
         padding: "16px",
-        backgroundColor: "#fff",
-        color: "#24292e",
+        backgroundColor: colors.background,
+        color: colors.text,
         resize: "none",
         tabSize: 2,
         boxSizing: "border-box"
